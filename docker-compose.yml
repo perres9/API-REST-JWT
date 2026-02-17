@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    container_name: fastapi-auth-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./app.db
+      - SECRET_KEY=sua-chave-secreta-super-segura-aqui-mude-isso
+      - DEBUG=True
+    volumes:
+      - .:/app
+    restart: unless-stopped
